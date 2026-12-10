@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>錦鯉池</title>
+<meta name="description" content="看準落水時機，衝進魚群搶食的錦鯉生存遊戲。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><div><span class="eyebrow">池畔生存遊戲</span><h1>錦鯉池</h1></div><button id="pause" hidden>暫停</button></header>
+<div class="stats" id="stats" hidden>
+<div><span id="timeLabel">池中時間</span><strong id="day">第 1 天</strong><small id="clock">00 / 30 秒</small></div>
+<div class="energy"><label for="energy">體力 <b id="hp">100</b></label><progress id="energy" max="100" value="100"></progress></div>
+<div><span>池中錦鯉</span><strong id="count">11 尾</strong></div>
+</div>
+<section class="stage" id="stage" aria-label="錦鯉池遊戲">
+<canvas id="pond" width="960" height="570" aria-label="俯視觀賞池"></canvas>
+<div id="notice" role="status"></div>
+<div id="overlay">
+<section class="card" id="home">
+<span class="eyebrow">觀賞池生存挑戰</span>
+<h2>下一把飼料，<br>你搶得到嗎？</h2>
+<p>看準遊客投餵的瞬間，衝進魚群搶食。每過 30 秒就多兩尾魚來競爭。</p>
+<div class="actions"><button class="primary" id="start">開始生存</button><button id="learn">新手教學</button></div>
+<small id="homeBest"></small>
+</section>
+<section class="card" id="pauseScreen" hidden>
+<h2>遊戲暫停</h2><p>時間與體力已暫停。</p>
+<div class="actions"><button class="primary" id="resume">繼續</button><button id="pauseHome">返回主頁</button></div>
+</section>
+<section class="card results" id="results" hidden aria-labelledby="resultTitle">
+<span class="eyebrow">生存結算</span><h2 id="resultTitle">體力耗盡</h2>
+<p id="resultNote"></p>
+<dl>
+<div><dt>存活時間</dt><dd id="survived"></dd></div>
+<div><dt>吃到飼料</dt><dd id="pelletsEaten"></dd></div>
+<div><dt>本機最佳</dt><dd id="resultBest"></dd></div>
+</dl>
+<div class="actions"><button class="primary" id="retry">再玩一次</button><button id="resultHome">返回主頁</button></div>
+</section>
+<section class="card" id="lessonDone" hidden>
+<h2>練習完成</h2><p>正式挑戰時，其他錦鯉也會衝刺。留意身後的尾流，吃到就轉向游開。</p>
+<div class="actions"><button class="primary" id="lessonStart">開始生存</button><button id="lessonHome">返回主頁</button></div>
+</section>
+</div>
+<div id="stick" aria-label="觸控方向搖桿"><i></i></div>
+</section>
+<section id="lesson" aria-labelledby="lessonTitle" hidden>
+<div><h2 id="lessonTitle"></h2><p id="lessonHint" role="status"></p></div>
+<div class="actions"><button id="lessonReset">重練本步</button><button id="skipLesson">跳過教學</button></div>
+</section>
+<footer id="controls" hidden><div><span class="desktop"><kbd>WASD</kbd> 或方向鍵移動　<kbd>Shift</kbd> 衝刺</span><span class="mobile">拖曳水池左下方的搖桿移動</span><small>衝刺 −10 體力 · 每顆飼料 +12 體力</small></div><button id="dash" disabled>衝刺</button></footer>
+</main>
+</body>
+</html>
