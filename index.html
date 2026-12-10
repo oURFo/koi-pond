@@ -47,13 +47,16 @@
 <div class="actions"><button class="primary" id="lessonStart">開始生存</button><button id="lessonHome">返回主頁</button></div>
 </section>
 </div>
-<div id="stick" aria-label="觸控方向搖桿"><i></i></div>
 </section>
 <section id="lesson" aria-labelledby="lessonTitle" hidden>
 <div><h2 id="lessonTitle"></h2><p id="lessonHint" role="status"></p></div>
 <div class="actions"><button id="lessonReset">重練本步</button><button id="skipLesson">跳過教學</button></div>
 </section>
-<footer id="controls" hidden><div><span class="desktop"><kbd>WASD</kbd> 或方向鍵移動　<kbd>Shift</kbd> 衝刺</span><span class="mobile">拖曳水池左下方的搖桿移動</span><small>衝刺 −10 體力 · 每顆飼料 +12 體力</small></div><button id="dash" disabled>衝刺</button></footer>
+<footer id="controls" hidden>
+<div id="stick" aria-label="觸控方向搖桿"><i></i></div>
+<div class="control-help"><span class="desktop"><kbd>WASD</kbd> 或方向鍵移動　<kbd>Shift</kbd> 衝刺</span><span class="mobile">左手移動<br>右手衝刺</span><small>衝刺 −10 體力 · 每顆飼料 +12 體力</small></div>
+<button id="dash" disabled>衝刺</button>
+</footer>
 </main>
 </body>
 </html>

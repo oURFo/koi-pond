@@ -69,8 +69,12 @@ function formatTime(seconds) {
 
 function clearControls() {
   keys.clear();
+  const pointerId = touch?.id;
   touch = null;
   ui.stick.firstElementChild.style.transform = "";
+  if (pointerId !== undefined && ui.stick.hasPointerCapture(pointerId)) {
+    ui.stick.releasePointerCapture(pointerId);
+  }
 }
 
 function setState(next) {
@@ -592,26 +596,36 @@ function moveStick(event) {
   const x = event.clientX - bounds.left - bounds.width / 2;
   const y = event.clientY - bounds.top - bounds.height / 2;
   const distance = Math.hypot(x, y);
-  const limit = Math.max(26, distance);
+  const travel = bounds.width * .26;
+  const limit = Math.max(travel, distance);
   touch = { id: event.pointerId, x: distance > 5 ? x / limit : 0, y: distance > 5 ? y / limit : 0 };
-  ui.stick.firstElementChild.style.transform = `translate(${touch.x * 22}px, ${touch.y * 22}px)`;
+  ui.stick.firstElementChild.style.transform = `translate(${touch.x * travel}px, ${touch.y * travel}px)`;
 }
 
-ui.pond.addEventListener("pointerdown", event => {
-  if (event.pointerType === "mouse" || touch || !isActive()) return;
-  ui.pond.setPointerCapture(event.pointerId);
+ui.stick.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || touch || !isActive()) return;
+  event.preventDefault();
+  ui.stick.setPointerCapture(event.pointerId);
   moveStick(event);
 });
-ui.pond.addEventListener("pointermove", event => { if (touch?.id === event.pointerId) moveStick(event); });
+ui.stick.addEventListener("pointermove", event => { if (touch?.id === event.pointerId) moveStick(event); });
 for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
-  ui.pond.addEventListener(name, event => {
+  ui.stick.addEventListener(name, event => {
     if (touch?.id !== event.pointerId) return;
     touch = null;
     ui.stick.firstElementChild.style.transform = "";
   });
 }
 
-ui.dash.addEventListener("click", playerBurst);
+ui.dash.addEventListener("pointerdown", event => {
+  // A second finger is a non-primary touch pointer, so only check its button.
+  if (event.button !== 0) return;
+  event.preventDefault();
+  playerBurst();
+});
+ui.dash.addEventListener("click", event => {
+  if (event.detail === 0) playerBurst();
+});
 ui.pause.addEventListener("click", () => setState("paused"));
 ui.resume.addEventListener("click", () => setState(pausedFrom));
 for (const button of [ui.start, ui.retry, ui.lessonStart, ui.skipLesson]) {
