@@ -6,28 +6,31 @@
 <title>錦鯉池</title>
 <meta name="description" content="看準落水時機，衝進魚群搶食的錦鯉生存遊戲。">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=touch-controls-2">
-<script defer src="game.js?v=stamina-30"></script>
+<link rel="stylesheet" href="style.css?v=pond-cover-1">
+<script defer src="game.js?v=pond-cover-1"></script>
 </head>
 <body>
 <main>
-<header><div><span class="eyebrow">池畔生存遊戲</span><h1>錦鯉池</h1></div><button id="pause" hidden>暫停</button></header>
+<section id="home" aria-labelledby="homeTitle">
+<img src="pond-cover.webp" width="1536" height="1024" alt="紅白錦鯉在荷花環繞的池中衝向剛落水的飼料" fetchpriority="high">
+<div class="home-copy">
+<span class="eyebrow">池畔生存遊戲</span>
+<h1 id="homeTitle">錦鯉池</h1>
+<p>看準飼料落水，衝開魚群搶食。池裡的錦鯉一天比一天多，你能活幾天？</p>
+<div class="actions"><button class="primary" id="start">開始生存</button><button id="learn">新手教學</button></div>
+<small id="homeBest"></small>
+</div>
+</section>
+<header id="gameHeader" hidden><div><span class="eyebrow">池畔生存遊戲</span><strong class="game-title">錦鯉池</strong></div><button id="pause" hidden>暫停</button></header>
 <div class="stats" id="stats" hidden>
 <div><span id="timeLabel">池中時間</span><strong id="day">第 1 天</strong><small id="clock">00 / 30 秒</small></div>
 <div class="energy"><label for="energy">體力 <b id="hp">100</b></label><progress id="energy" max="100" value="100"></progress></div>
 <div><span>池中錦鯉</span><strong id="count">11 尾</strong></div>
 </div>
-<section class="stage" id="stage" aria-label="錦鯉池遊戲">
+<section class="stage" id="stage" aria-label="錦鯉池遊戲" hidden>
 <canvas id="pond" width="960" height="570" aria-label="俯視觀賞池"></canvas>
 <div id="notice" role="status"></div>
 <div id="overlay">
-<section class="card" id="home">
-<span class="eyebrow">觀賞池生存挑戰</span>
-<h2>下一把飼料，<br>你搶得到嗎？</h2>
-<p>看準遊客投餵的瞬間，衝進魚群搶食。每過 30 秒就多兩尾魚來競爭。</p>
-<div class="actions"><button class="primary" id="start">開始生存</button><button id="learn">新手教學</button></div>
-<small id="homeBest"></small>
-</section>
 <section class="card" id="pauseScreen" hidden>
 <h2>遊戲暫停</h2><p>時間與體力已暫停。</p>
 <div class="actions"><button class="primary" id="resume">繼續</button><button id="pauseHome">返回主頁</button></div>

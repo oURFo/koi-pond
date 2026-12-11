@@ -87,6 +87,8 @@ function setState(next) {
   ui.controls.hidden = !inGame;
   ui.pause.hidden = !active;
   ui.stage.classList.toggle("solo", !inGame);
+  ui.stage.hidden = next === "home";
+  ui.gameHeader.hidden = next === "home";
   ui.home.hidden = next !== "home";
   ui.pauseScreen.hidden = next !== "paused";
   ui.results.hidden = next !== "over";
@@ -650,7 +652,7 @@ function frame(now) {
     updateHud();
   } else accumulator = 0;
   previous = now;
-  draw();
+  if (state !== "home") draw();
   requestAnimationFrame(frame);
 }
 reset();

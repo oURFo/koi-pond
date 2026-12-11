@@ -4,7 +4,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 20%,#254439,transparent 
 main{max-width:1024px;margin:auto;padding:22px 24px}
 header,footer,.stats{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header{margin-bottom:14px}.eyebrow{color:#b7d5bd;font-size:.85rem;letter-spacing:.16em}
-h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1;margin:5px 0 0;letter-spacing:.07em}
+h1,.game-title{display:block;font-size:clamp(2rem,5vw,3.15rem);line-height:1;margin:5px 0 0;letter-spacing:.07em}
 button{font:inherit;font-weight:750;border:1px solid #507162;border-radius:12px;padding:9px 16px;color:#fff4df;background:#254337;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.6;cursor:default} button:focus-visible{outline:3px solid white;outline-offset:3px}
 .stats{padding:10px 14px;background:#142e27;border:1px solid #43665a;border-radius:14px 14px 0 0}
@@ -56,4 +56,17 @@ footer{padding-top:12px}footer small{margin-top:5px}kbd{font:inherit;background:
 .stage:has(#overlay:not([hidden])) canvas{min-height:250px;object-fit:cover}
 #lesson{align-items:flex-start;flex-direction:column}
 .card{padding:12px}
+}
+#home{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:0;border:1px solid #648b73;border-radius:24px;overflow:hidden;background:#142e27;box-shadow:0 22px 55px #071a1666}
+#home img{display:block;width:100%;height:auto}
+.home-copy{padding:clamp(20px,3vw,36px)}
+.home-copy h1{font-family:"Noto Serif TC","PMingLiU",serif;font-size:clamp(2.75rem,6vw,4.5rem);margin-top:10px}
+.home-copy p{margin:17px 0 21px;color:#e3e9d6;line-height:1.7}
+.home-copy .actions{justify-content:flex-start}
+.home-copy button{min-height:46px}
+#homeBest{margin-top:14px}
+#homeBest:empty{display:none}
+@media(max-width:720px){
+  #home{grid-template-columns:1fr;border-radius:18px}
+  .home-copy .actions button{flex:1 0 auto}
 }
