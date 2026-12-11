@@ -205,7 +205,8 @@ function updateVisitors(dt) {
       visitor: v, from, x: center.x + Math.cos(v.a) * pond.rx * distance + random(-65, 65),
       y: center.y + Math.sin(v.a) * pond.ry * distance + random(-26, 26), t: 0
     };
-    nextFeed = elapsed + random(6, 12);
+    const averageFeedInterval = 5 + 4 * Math.min(day - 1, 9) / 9;
+    nextFeed = elapsed + random(averageFeedInterval * 2 / 3, averageFeedInterval * 4 / 3);
     for (const f of fish) {
       f.reacted = elapsed + random(.12, .85);
       f.tried = false;
