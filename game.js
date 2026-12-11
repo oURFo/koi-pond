@@ -387,7 +387,7 @@ function update(dt) {
     if (f.dash <= .00001) endBurst(f);
   }
   if (pressing) player.tail += dt * 12;
-  if (state === "playing") player.hp = Math.max(0, player.hp - dt * (pressing ? 4 : player.effort ? 2 : 1));
+  if (state === "playing") player.hp = Math.max(0, player.hp - dt * (pressing ? 2.8 : player.effort ? 1.4 : 0.7));
   eatPellets();
   effects = effects.filter(e => (e.t -= dt) > 0);
   if (state === "tutorial") {
